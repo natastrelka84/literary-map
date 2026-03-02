@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Золотой фонд уральской литературы</title>
+    <style>
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            background: #f5f1e8; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #2c5530; 
+            font-size: 32px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #d4a76a;
+            padding-bottom: 15px;
+        }
+        .writer { 
+            margin-bottom: 40px; 
+            padding: 25px; 
+            background: #f9f7f2; 
+            border-radius: 12px; 
+            border-left: 5px solid #2c5530;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            scroll-margin-top: 20px; /* чтобы при переходе по ссылке карточка не пряталась под шапку */
+        }
+        .writer h2 { 
+            margin: 0 0 15px; 
+            color: #8b4513; 
+            font-size: 26px;
+            font-weight: 600;
+        }
+        .writer-content {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        .writer-image {
+            flex-shrink: 0;
+            width: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 3px solid white;
+        }
+        .writer-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .writer-text {
+            flex: 1;
+        }
+        .writer-text p {
+            margin: 0 0 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .writer-text p:last-child {
+            margin-bottom: 0;
+        }
+        .writer-text strong {
+            color: #2c5530;
+            font-weight: 600;
+        }
+        .back-link { 
+            display: inline-block; 
+            margin-top: 30px; 
+            color: #2c5530; 
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: #f0e9da;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .back-link:hover {
+            background: #d4a76a;
+            color: white;
+        }
+        
+        /* Плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        @media (max-width: 700px) {
+            .writer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .writer-image {
+                width: 180px;
+                margin-bottom: 15px;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Золотой фонд уральской литературы</h1>
+        
+        <!-- Павел Петрович Бажов (якорь: bazhov) -->
+        <div id="bazhov" class="writer">
+            <h2>Павел Петрович Бажов (1879-1950): Волшебник Уральских гор</h2>
+            <div class="writer-content">
+                <div class="writer-image">
+                    <img src="images/bazhov.jpg" alt="Павел Бажов">
+                </div>
+                <div class="writer-text">
+                    <p>Павел Бажов выполнил грандиозную работу по сохранению и художественной обработке <strong>рабочего фольклора</strong>. Его "Малахитовая шкатулка" — это энциклопедия уральской жизни в её мифологическом измерении. Вклад Бажова многогранен.</p>
+                    
+                    <p><strong>Создание литературного сказа:</strong> Он разработал уникальную повествовательную форму, где сказочное чудо существует в реальном мире заводского поселка. Его язык — это живая, образная речь мастерового человека.</p>
+                    
+                    <p><strong>Мифологизация труда:</strong> В его сказах труд камнереза, гранильщика, литейщика — не ремесло, а <strong>искусство и подвиг</strong>, требующий нравственной чистоты и смелости. Герой-мастер вступает в диалог с самой природой (Хозяйкой Медной горы).</p>
+                    
+                    <p><strong>Этический кодекс Урала:</strong> Его наследие — это утверждение ценностей <strong>честного труда</strong>, верности слову, уважения к тайне природы. Сказы учат, что богатство — не в самоцветах, а в мастерстве и чистой совести.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Дмитрий Наркисович Мамин-Сибиряк (якорь: mamin) -->
+        <div id="mamin" class="writer">
+            <h2>Дмитрий Наркисович Мамин-Сибиряк (1852-1912): Суровый летописец края</h2>
+            <div class="writer-content">
+                <div class="writer-image">
+                    <img src="images/mamin.jpg" alt="Дмитрий Мамин-Сибиряк">
+                </div>
+                <div class="writer-text">
+                    <p>Если Бажов — певец чуда, то Мамин-Сибиряк — <strong>беспристрастный аналитик и историк</strong> уральской цивилизации. Его главный вклад — цикл социально-психологических романов, которые можно назвать "Уральской эпопеей".</p>
+                    
+                    <p><strong>Экономический роман:</strong> В "Приваловских миллионах" и "Горном гнезде" он одним из первых в русской литературе детально показал механизмы <strong>капитала</strong>, борьбу за наследство, психологию промышленников-самодуров.</p>
+                    
+                    <p><strong>Полифония уральской жизни:</strong> В его произведениях звучат голоса всех слоев общества: от заводчиков и инженеров до рабочих, старообрядцев, переселенцев и местной интеллигенции.</p>
+                    
+                    <p><strong>Документальность и символизм:</strong> Его описания заводов (Нижнетагильский, Верх-Исетский), приисков, быта — фотографически точны. При этом сами заводы становятся <strong>символами</strong> всепоглощающей власти денег и техники над человеком.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Владислав Петрович Крапивин (якорь: krapivin) -->
+        <div id="krapivin" class="writer">
+            <h2>Владислав Петрович Крапивин (1938-2020): Рыцарь детства и Командор</h2>
+            <div class="writer-content">
+                <div class="writer-image">
+                    <img src="images/krapivin.jpg" alt="Владислав Крапивин">
+                </div>
+                <div class="writer-text">
+                    <p>Творчество Крапивина — это мост между классическим наследием и современностью. Он перенес уральские ценности — <strong>стойкость, верность, защиту справедливости</strong> — в мир детей и подростков XX века.</p>
+                    
+                    <p><strong>Создание утопии "крапивинского братства":</strong> Его мальчишки и девчонки из отряда "Эспада" или "Каравеллы" живут по своим строгим законам чести. Это не просто игра, а <strong>альтернативная модель общества</strong>, основанная на идеалах добра.</p>
+                    
+                    <p><strong>Урал как пространство приключений:</strong> Реальные улицы Свердловска/Екатеринбурга (набережная Исети, ЦПКиО, определенные дворы) в его книгах ("Оруженосец Кашка", "Мальчик со шпагой") становятся ареной для важных нравственных выборов, <strong>мифологизируются</strong> так же, как у Бажова — горы.</p>
+                    
+                    <p><strong>Тема защиты слабого:</strong> Это центральная тема его наследия. Его герой — всегда <strong>защитник</strong>: младшего, обиженного, своей мечты. Таким образом, Крапивин продолжил уральскую традицию воспевания <strong>мастерового-творца</strong>, превратив его в <strong>мастера добрых дел</strong>.</p>
+                </div>
+            </div>
+        </div>
+        
+        <a href="literary_map1.html" class="back-link">← Вернуться на карту</a>
+    </div>
+</body>
+</html>

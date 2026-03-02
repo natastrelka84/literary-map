@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Литературная карта Урала</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --color-primary: #2c5530;
+            --color-secondary: #8b4513;
+            --color-accent: #d4a76a;
+            --color-light: #f5f1e8;
+            --color-bazhov: #8b0000;
+            --color-mamin: #2e5a1c;
+            --color-krapivin: #1e3a5f;
+			--color-kishenko: #800080;     /* фиолетовый */
+            --color-ruzhin: #ff8c00;       /* оранжевый */
+            --color-kibalnik: #008080;     /* бирюзовый */
+            --color-ugolek: #d4a76a;       /* золотистый (как у акцента) */
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--color-light);
+        }
+        header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 20px;
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-icon {
+            font-size: 32px;
+            color: var(--color-accent);
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: var(--color-accent);
+            font-weight: bold;
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+            height: calc(100vh - 200px);
+        }
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .sidebar h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+        .author-card {
+            background: #f9f7f2;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--color-primary);
+            cursor: pointer;
+        }
+        .author-card.active {
+            border-left-color: var(--color-accent);
+            background: #f1ebe0;
+        }
+        .author-card.bazhov { border-left-color: var(--color-bazhov); }
+        .author-card.mamin { border-left-color: var(--color-mamin); }
+        .author-card.krapivin { border-left-color: var(--color-krapivin); }
+		.author-card.kishenko { border-left-color: var(--color-kishenko); }
+        .author-card.ruzhin { border-left-color: var(--color-ruzhin); }
+        .author-card.kibalnik { border-left-color: var(--color-kibalnik); }
+        .author-card.ugolek { border-left-color: var(--color-ugolek); }
+        .author-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .author-name {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .author-dates {
+            color: #666;
+            font-size: 14px;
+        }
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .filter-btn {
+            padding: 8px 15px;
+            background: #eee;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--color-primary);
+            color: white;
+        }
+        .map-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .map-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .map-view {
+            flex: 1;
+            position: relative;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+        }
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+        footer {
+            background: #1a1a1a;
+            color: #ddd;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #444;
+            color: #888;
+        }
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+		.author-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .author-link:hover .author-name {
+            color: #d4a76a;
+            transition: color 0.3s;
+        }
+   </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-book-open logo-icon"></i>
+                <div class="logo-text">Литературная карта Урала</div>
+            </div>
+            <nav>
+                <ul>
+                </ul>
+            </nav>
+            <div></div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h2>Уральские писатели</h2>
+            
+            <!-- Бажов -->
+            <a href="zolotoy-fond.html#bazhov" class="author-link">
+                <div class="author-card bazhov active">
+                    <div class="author-header">
+                        <img src="images/bazhov.jpg" alt="Павел Бажов" class="author-avatar">
+                        <div>
+                            <div class="author-name">Павел Бажов</div>
+                            <div class="author-dates">1879-1950</div>
+                        </div>
+                    </div>
+                    <p>Автор уральских сказов, создатель «Малахитовой шкатулки».</p>
+                </div>
+            </a>
+
+            <!-- Мамин-Сибиряк -->
+            <a href="zolotoy-fond.html#mamin" class="author-link">
+                <div class="author-card mamin">
+                    <div class="author-header">
+                        <img src="images/mamin.jpg" alt="Дмитрий Мамин-Сибиряк" class="author-avatar">
+                        <div>
+                            <div class="author-name">Дмитрий Мамин-Сибиряк</div>
+                            <div class="author-dates">1852-1912</div>
+                        </div>
+                    </div>
+                    <p>Автор романов о жизни Урала: «Приваловские миллионы».</p>
+                </div>
+            </a>
+
+            <!-- Крапивин -->
+            <a href="zolotoy-fond.html#krapivin" class="author-link">
+                <div class="author-card krapivin">
+                    <div class="author-header">
+                        <img src="images/krapivin.jpg" alt="Владислав Крапивин" class="author-avatar">
+                        <div>
+                            <div class="author-name">Владислав Крапивин</div>
+                            <div class="author-dates">1938-2020</div>
+                        </div>
+                    </div>
+                    <p>Детский писатель, создатель отряда «Каравелла».</p>
+                </div>
+            </a>
+            
+            <!-- Уголёк -->
+            <a href="pisateli-zemlyaki.html#ugolek" class="author-link">
+                <div class="author-card ugolek">
+                    <div class="author-header">
+                        <img src="images/ugolek.jpg" alt="Уголёк" class="author-avatar">
+                        <div>
+                            <div class="author-name">Литературный клуб «Уголёк» (г. Копейск)</div>
+                            <div class="author-dates">с 1933 г.</div>
+                        </div>
+                    </div>
+                    <p>Творческая лаборатория шахтёрского края.</p>
+                </div>
+            </a>
+
+            <!-- Кищенко -->
+            <a href="pisateli-zemlyaki.html#kishenko" class="author-link">
+                <div class="author-card kishenko">
+                    <div class="author-header">
+                        <img src="images/kishenko.jpg" alt="Кищенко" class="author-avatar">
+                        <div>
+                            <div class="author-name">Юрий Кищенко</div>
+                            <div class="author-dates">1929–1997</div>
+                        </div>
+                    </div>
+                    <p>Уральский бытописатель и фронтовик.</p>
+                </div>
+            </a>
+
+            <!-- Ружин -->
+            <a href="pisateli-zemlyaki.html#ruzhin" class="author-link">
+                <div class="author-card ruzhin">
+                    <div class="author-header">
+                        <img src="images/ruzhin.jpg" alt="Виктор Ружин" class="author-avatar">
+                        <div>
+                            <div class="author-name">Виктор Ружин</div>
+                            <div class="author-dates">род. 1940</div>
+                        </div>
+                    </div>
+                    <p>Голос шахтёрского Копейска, член Союза писателей России.</p>
+                </div>
+            </a>
+
+            <!-- Кибальник -->
+            <a href="pisateli-zemlyaki.html#kibalnik" class="author-link">
+                <div class="author-card kibalnik">
+                    <div class="author-header">
+                        <img src="images/kibalnik.jpg" alt="Александр Кибальник" class="author-avatar">
+                        <div>
+                            <div class="author-name">Александр Кибальник</div>
+                            <div class="author-dates">1940-2021</div>
+                        </div>
+                    </div>
+                    <p>Человек-оркестр: художник, писатель, сценарист, карикатурист.</p>
+                </div>
+            </a>
+        </aside>
+
+        <main class="map-container">
+            <div class="map-header">
+                <h2>Литературные места Урала</h2>
+                <div></div>
+            </div>
+            <div class="map-view">
+                <div id="map"></div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color" style="background: #8b0000;"></span> Бажов</div>
+                    <div class="legend-item"><span class="legend-color" style="background: #2e5a1c;"></span> Мамин-Сибиряк</div>
+                    <div class="legend-item"><span class="legend-color" style="background: #1e3a5f;"></span> Крапивин</div>
+                    <div class="legend-item"><span class="legend-color" style="background: #800080;"></span> Кищенко</div>
+                    <div class="legend-item"><span class="legend-color" style="background: #ff8c00;"></span> Ружин</div>
+                    <div class="legend-item"><span class="legend-color" style="background: #008080;"></span> Кибальник</div>
+                    <div class="legend-item"><span class="legend-color" style="background: #d4a76a;"></span> Уголёк</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <!-- О проекте -->
+            <div class="footer-section">
+                <h3>О проекте</h3>
+                <p>Интерактивная карта литературных мест Урала, связанных с жизнью и творчеством уральских писателей.</p>
+            </div>
+            
+            <!-- Типы мест (активные ссылки) -->
+<div class="footer-section">
+    <h3>Типы мест</h3>
+    <ul class="footer-links">
+        <li><a href="mesta-zhizni.html"><i class="fas fa-home"></i> Места жизни</a></li>
+        <li><a href="lokacii-knig.html"><i class="fas fa-book-open"></i> Локации книг</a></li>
+        <li><a href="muzei-i-pamyatniki.html"><i class="fas fa-landmark"></i> Музеи и памятники</a></li>
+    </ul>
+</div>
+             
+            <!-- Колонка с писателями -->
+            <div class="footer-section">
+                <h3>Писатели</h3> 
+                <ul class="footer-links">
+                    <li><a href="zolotoy-fond.html"><i class="fas fa-crown"></i> Золотой фонд</a></li>
+                    <li><a href="pisateli-zemlyaki.html"><i class="fas fa-heart"></i> Писатели-земляки</a></li>
+                </ul>
+            </div>
+
+            <!-- Контакты -->
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>г. Копейск, Коммунистический пр.,3Б<br>тел. +7 (35139) 7-67-42</p>
+                <p>разработчик: Цыганова Алиса, ученица 7Г класса</p>
+            </div>
+        </div> 
+
+        <div class="copyright">
+            © 2026 Литературная карта Урала. Все права защищены.
+        </div>
+    </footer>
+
+    <!-- Подключаем API 2ГИС -->
+    <script src="https://maps.api.2gis.ru/2.0/loader.js?pkg=full"></script>
+
+    <script>
+        // Ждём загрузки API
+        DG.then(function() {
+            // Создаём карту (центр - Урал)
+            var map = DG.map('map', {
+                center: [57.0, 60.5],
+                zoom: 7
+            });
+            
+            // Все метки на карте (места жизни, локации книг, музеи и памятники)
+            const places = [
+                // ========== ПАВЕЛ ПЕТРОВИЧ БАЖОВ ==========
+                // Места жизни (из файла Места жизни.docx)
+                {
+                    coords: [56.502286, 60.810034],
+                    name: "Сысерть — родина Бажова",
+                    author: "Павел Бажов",
+                    type: "birthplace",
+                    category: "Место рождения",
+                    description: "Родина писателя. Родился в семье горнозаводского мастера. Здесь прошло детство, учился в земской (заводской) школе, окончил её в числе лучших учеников. Дом, где родился Бажов, сгорел в 1892 году, но на этом месте сейчас находится мемориальный дом-музей. Также это место, вдохновившее его на создание сказов.",
+                    image: "images/susert.jpg"
+                },
+                {
+                    coords: [56.818395, 60.613438],
+                    name: "Дом-музей П.П. Бажова в Екатеринбурге",
+                    author: "Павел Бажов",
+                    type: "museum",
+                    category: "Музей",
+                    description: "Дом, построенный Бажовым для семьи в 1911-1914 годах. Здесь он жил в 1914 году и с 1923 по 1950 год. Именно в этом доме были написаны все сказы, включая «Малахитовую шкатулку». Сейчас здесь находится Мемориальный дом-музей П.П. Бажова.",
+                    image: "images/bazhov-house.jpg"
+                },
+                {
+                    coords: [56.828138, 60.575600],
+                    name: "Ивановское кладбище — могила Бажова",
+                    author: "Павел Бажов",
+                    type: "grave",
+                    category: "Место захоронения",
+                    description: "Похоронен на Ивановском кладбище в Екатеринбурге (ранее Свердловск). Скончался 3 декабря 1950 года в Москве, но похоронен в Свердловске.",
+                    image: "images/bazhov-grave.jpg"
+                },
+                // Локации книг (герои Бажова) из файла Локации книг.docx
+                {
+                    coords: [56.439448, 60.189127],
+                    name: "Гора Думная, Полевской",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Дедушка Слышко (Василий Хмелинин)",
+                    work: "Прообраз сказителя во многих сказах",
+                    description: "Прототипом дедушки Слышко стал реальный человек — Василий Васильевич Хмелинин, родственник Бажова. Он работал сторожем на караулке на Думной горе в Полевском. Маленький Паша Бажов бегал к нему в детстве слушать сказки.",
+                    image: "images/placeholder.jpg"
+                },
+                {
+                    coords: [56.489787, 60.134568],
+                    name: "Гумешевский медный рудник (Гумешки)",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Хозяйка Медной горы (Малахитница)",
+                    work: "«Медной горы Хозяйка», «Малахитовая шкатулка», «Каменный цветок»",
+                    description: "Реальный рудник, где добывали малахит, стал прообразом Медной горы. Местные рабочие верили, что в недрах живет «Малахитница» — хранительница подземных богатств. По легендам, она могла оборачиваться ящерицей с короной на голове.",
+                    image: "images/hozyayka.jpg"
+                },
+                {
+                    coords: [57.402839, 60.874632],
+                    name: "деревня Колташи, Режевской район",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Данила-мастер",
+                    work: "«Каменный цветок», «Горный мастер», «Хрупкая веточка»",
+                    description: "Прототипом Данилы-мастера был реальный свердловский горщик Данила Зверев из деревни Колташи. Сохранились уникальные фотографии, где Зверев запечатлён вместе с Павлом Бажовым. 8-летний мальчик нашёл свой первый драгоценный камень (алмаз) и всю жизнь посвятил камням. Безграмотного мастера высоко ценили профессоры и академики.",
+                    image: "images/danila-master.jpg"
+                },
+                {
+                    coords: [55.173672, 59.673063],
+                    name: "Златоустовская оружейная фабрика",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Иван Крылатко (Иван Бушуев)",
+                    work: "«Иванко Крылатко»",
+                    description: "Прототип героя — художник-гравёр Иван Бушуев, который работал на оружейной фабрике в Златоусте. Именно он придумал знаменитого крылатого коня (Пегаса), ставшего символом златоустовской гравюры на стали. В Златоусте ему установлен памятник.",
+                    image: "images/ivan-krylatsko.jpg"
+                },
+                {
+                    coords: [55.890480, 60.742939],
+                    name: "Каслинский завод",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Василий Торокин (дядя Вася)",
+                    work: "«Чугунная бабушка»",
+                    description: "Прототип — рабочий Каслинского завода Василий Торокин, мастер художественного литья. Он создал знаменитую спичечницу «Старуха с прялкой» (чугунную бабушку). Самоучка Торокин придал каслинскому литью реализма и первым стал прославлять в искусстве простых людей из народа.",
+                    image: "images/torokin.jpg"
+                },
+                {
+                    coords: [56.474952, 60.084941],
+                    name: "Гора Азов (близ Полевского)",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Девка Азовка",
+                    work: "«Дорогое имячко»",
+                    description: "Легендарная девка-Азовка, охраняющая богатства Азов-горы. По преданиям, в 17 веке здесь располагался казацкий сторожевой пункт, а разбойники прятали в пещерах награбленное. Эти легенды Бажов слышал в детстве.",
+                    image: "images/azovka.jpg"
+                },
+                {
+                    coords: [56.228205, 60.238598],
+                    name: "Поскакуха — прииск в Полевском округе",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Огневушка-Поскакушка",
+                    work: "«Огневушка-поскакушка»",
+                    description: "В словаре Бажова указано, что «Поскакуха» — один из действующих ранее приисков. Место вполне конкретное в Полевском округе. Образ Огневушки связан с древними верованиями: у манси есть персонаж «най-эква» (огонь-женщина), который сопряжён с солнцем и теплом.",
+                    image: "images/placefaer.jpg"
+                },
+                {
+                    coords: [61.5000, 60.5000],
+                    name: "Уральская тайга",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Серебряное копытце",
+                    work: "«Серебряное копытце»",
+                    description: "Персонаж идёт от мифологии манси. У них это священный зверь — с одной стороны олень, с другой лось. Краевед Александр Савичев рассказывал: старожилы говорили, что на Верхней Сысерти, где можно найти хрусталь, «Серебряное копытце прибегает и копыта свои чистит, и маленькие хрусталики разлетаются в разные стороны».",
+                    image: "images/tayga.jpg"
+                },
+                {
+                    coords: [56.152475, 60.520255],
+                    name: "Озеро Иткуль",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Великий Полоз (Золотой Полоз)",
+                    work: "«Про Великого Полоза», «Золотой Волос», «Змеиный след»",
+                    description: "Мифический змей, хозяин золота. В сказе «Золотой волос» действие происходит на озере Иткуль, где Полоз обернулся вокруг озера тройным кольцом. Окружность озера — примерно 57 километров! По легендам, он может показывать места золотых россыпей.",
+                    image: "images/poloz.jpg"
+                },
+                {
+                    coords: [56.486444, 60.131581],
+                    name: "Зюзельское болотце, пос. Зюзельский",
+                    author: "Павел Бажов",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Бабка Синюшка",
+                    work: "«Синюшкин колодец»",
+                    description: "В записных книжках Бажова указано: «Места тут глухие – тайга, топи, ни дорог, ни тропинок... Так и звали эти богатые заколдованные места – Синюшкин колодец. Почему Синюшкин? Ответ ясен: синюха, синюшка – болотный газ». Сейчас на этом месте облагороженный родник, вода в котором обогащена ионами серебра.",
+                    image: "images/sinyushka.jpg"
+                },
+                // Музеи и памятники Бажова (из файла Музеи и памятники.docx)
+                {
+                    coords: [56.606455, 78.485151],
+                    name: "Дом-музей П.П. Бажова в Бергуле",
+                    author: "Павел Бажов",
+                    type: "museum",
+                    category: "Музей",
+                    description: "Музей открыт в честь Павла Петровича Бажова, который проживал в этом селе с марта по июнь 1919 года. Площадь музея 89,7 кв. м, фонды насчитывают более 2000 единиц хранения. Сохранилась комната писателя с подлинными предметами. В оформлении использованы мотивы сказов Бажова.",
+                    image: "images/bazhov-bergul.jpg"
+                },
+                {
+                    coords: [55.115440, 61.611547],
+                    name: "Фонтан «Каменный цветок» в Копейске",
+                    author: "Павел Бажов",
+                    type: "monument",
+                    category: "Памятник",
+                    description: "Фонтан расположен на площади Трудовой Славы в Копейске. Фонтан начали строить к юбилею шахтёрского города — 110-летию Копейска. Копейчане выбрали плоскостной вариант фонтана, где нет чаши для накопления воды и можно гулять между бьющими струями.",
+                    image: "images/kamenny-cvetok.jpg"
+                },
+                {
+                    coords: [55.056991, 61.605115],
+                    name: "Памятник Павлу Бажову в Копейске",
+                    author: "Павел Бажов",
+                    type: "monument",
+                    category: "Памятник",
+                    description: "Самый первый памятник Бажову в СССР! Установлен в 1954 году в посёлке Бажово. Скульптор М.И. Меньшиков. Изначально планировалось, что постамент будет выполнен в форме «Малахитовой шкатулки» и украшен барельефами со сценами из сказов. Напротив памятника находится ДК имени Бажова, построенный в том же 1954 году.",
+                    image: "images/bazhov-kopeysk.jpg"
+                },
+                {
+                    coords: [56.838493, 60.603953],
+                    name: "Памятник-бюст Бажову в Екатеринбурге",
+                    author: "Павел Бажов",
+                    type: "monument",
+                    category: "Памятник",
+                    description: "Бронзовый бюст на постаменте из красного гранита. Пьедестал выполнен в форме «каменного цветка» — отсылка к сказам Бажова. Высота бюста 1,21 м, высота постамента 2,54 м. Авторы: скульптор М.Г. Манизер, архитектор А.П. Великанов. Надпись на пьедестале: «Павел Петрович Бажов, 1879–1950».",
+                    image: "images/bazhov-ekb1.jpg"
+                },
+                {
+                    coords: [56.433655, 60.683497],
+                    name: "Природный парк «Бажовские места»",
+                    author: "Павел Бажов",
+                    type: "park",
+                    category: "Природный парк",
+                    description: "Особо охраняемая природная территория в Сысертском городском округе Свердловской области. Создан 4 апреля 2007 года. Площадь парка — 61 060,83 га. Название парк получил в честь уральского писателя Павла Петровича Бажова, эти места описаны в его произведениях. Расположен в 60 км к югу от Екатеринбурга.",
+                    image: "images/bazhovskie-mesta.jpg"
+                },
+
+                // ========== ДМИТРИЙ НАРКИСОВИЧ МАМИН-СИБИРЯК ==========
+                // Места жизни (из файла Места жизни.docx)
+                {
+                    coords: [57.9058, 59.9514],
+                    name: "Посёлок Висим",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "birthplace",
+                    category: "Место рождения",
+                    description: "Родина писателя. Здесь он родился 6 ноября 1852 года в семье заводского священника и провёл детские годы (1852-1868). В 1979 году в доме отца открыт Литературно-мемориальный музей. Интерьеры воссозданы по воспоминаниям писателя.",
+                    image: "images/visim.jpg"
+                },
+                {
+                    coords: [57.9000, 60.7000],
+                    name: "Нижняя Салда",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "residence",
+                    category: "Место жизни",
+                    description: "В 1877 году после возвращения из Петербурга жил здесь. Работал, женился на Марии Якимовне Алексеевой.",
+                    image: "images/nizhnyaya-salda.jpg"
+                },
+                {
+                    coords: [56.8375, 60.6002],
+                    name: "Дом-музей Мамина-Сибиряка в Екатеринбурге",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "museum",
+                    category: "Музей",
+                    description: "Литературно-мемориальный дом-музей. Писатель купил этот дом в 1885 году за гонорар от романов «Приваловские миллионы» и «Горное гнездо». Здесь жили его мать, сестра и брат. Сам Дмитрий Наркисович часто заходил в гости. В музее 8 комнат с подлинными вещами, фотографиями, рукописями. Музей открыт 1 мая 1946 года.",
+                    image: "images/mamin-museum.jpg"
+                },
+                {
+                    coords: [59.9000, 30.3600],
+                    name: "Литераторские мостки — могила Мамина-Сибиряка",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "grave",
+                    category: "Место захоронения",
+                    description: "Могила Д.Н. Мамина-Сибиряка и его дочери Алёнушки. Изначально был похоронен на Никольском кладбище, в 1956 году перезахоронен на Литераторских мостках.",
+                    image: "images/mamin-grave.jpg"
+                },
+                // Локации книг (герои Мамина-Сибиряка) из файла Локации книг.docx
+                {
+                    coords: [56.8370, 60.5970],
+                    name: "Екатеринбург, дом Алексеевой",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Привалов (Сергей Александрович)",
+                    work: "«Приваловские миллионы» (1883)",
+                    description: "Главный герой романа, наследник заводов, приезжает в уездный город Узел (собирательный образ Екатеринбурга). Над романом Мамин работал 10 лет! На последнем листе рукописи есть пометка: «Кончена эта рукопись в г. Екатеринбурге, в Колобовской ул., в д. Алексеевой, 1883 г., 2 сентября в 1 час 35 мин. пополудни».",
+                    image: "images/mamin-house.jpg"
+                },
+                {
+                    coords: [56.8370, 60.5970],
+                    name: "Екатеринбург",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Н.К. Чупин",
+                    work: "Цикл очерков «Излюбленные люди»",
+                    description: "Прототип — реальный уральский краевед, учёный, собиратель истории края. Мамин показывает его как бескорыстного труженика, чей дом напоминает музей.",
+                    image: "images/chupin.jpg"
+                },
+                {
+                    coords: [57.9058, 59.9514],
+                    name: "Висимо-Шайтанский завод (пос. Висим)",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Герои романа «Три конца»",
+                    work: "«Три конца» (1890)",
+                    description: "Роман посвящён родному посёлку писателя. В произведении описан быт рабочих трёх «концов» (частей) заводского посёлка.",
+                    image: "images/visim-factory.jpg"
+                },
+                {
+                    coords: [59.9300, 30.3600],
+                    name: "Санкт-Петербург, квартира Мамина-Сибиряка",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Алёнушка",
+                    work: "«Алёнушкины сказки» (1894-1896)",
+                    description: "Главная слушательница и вдохновительница цикла сказок. Прототип — дочь писателя Елена (ласково Алёнушка), родившаяся в 1892 году. Мать девочки умерла при родах, и потрясённый писатель посвятил дочери эти нежные сказки. Он говорил: «Это моя любимая книжка – её писала сама любовь, и поэтому она переживёт всё остальное».",
+                    image: "images/alyonushka.jpg"
+                },
+                {
+                    coords: [57.7833, 59.0000],
+                    name: "Река Чусовая",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Герои очерка «Бойцы»",
+                    work: "«Бойцы. Очерки весеннего сплава по реке Чусовой»",
+                    description: "Очерк о бурлаках и сплавщиках, работавших на Чусовой. Мамин называл Чусовую «коренной магистралью горнозаводского Урала».",
+                    image: "images/boitsy.jpg"
+                },
+                // Музеи и памятники Мамина-Сибиряка (из файла Музеи и памятники.docx)
+                {
+                    coords: [57.9058, 59.9514],
+                    name: "Музей Мамина-Сибиряка в Висиме",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "museum",
+                    category: "Музей",
+                    description: "Литературно-мемориальный музей Д.Н. Мамина-Сибиряка. Музей открыт в доме отца писателя — священника Наркиса Матвеевича Мамина. Интерьеры воссозданы по воспоминаниям писателя и его семьи. В музее представлены кухня, спальня, кабинет отца, портреты родителей, письма, книги, а также экспозиция быта Висимо-Шайтанского заводского посёлка.",
+                    image: "images/mamin-museum.jpg"
+                },
+                {
+                    coords: [56.8384417, 60.6029514],
+                    name: "Памятник Мамину-Сибиряку в Екатеринбурге",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "monument",
+                    category: "Памятник",
+                    description: "Бронзовый бюст на пьедестале из красного полированного мрамора с серой нишей. На постаменте надпись: «Мамин-Сибиряк Дмитрий Наркисович. 1852-1912». Голова писателя наклонена вперёд, выражая задумчивость. Памятник установлен к 135-летию писателя.",
+                    image: "images/mamin-ekb1.jpg"
+                },
+                {
+                    coords: [57.6478, 59.4681],
+                    name: "Памятник Мамину-Сибиряку на горе Кокурниковая",
+                    author: "Дмитрий Мамин-Сибиряк",
+                    type: "monument",
+                    category: "Памятник",
+                    description: "Установлен к 150-летию писателя на горе Кокурниковая рядом с посёлком Висим. На памятнике высечена цитата самого Мамина-Сибиряка: «Был на Машуке — любовался, а наш Висим всё-таки лучше!»",
+                    image: "images/mamin-mountain.jpg"
+                },
+
+                // ========== ВЛАДИСЛАВ ПЕТРОВИЧ КРАПИВИН ==========
+                // Места жизни (из файла Места жизни.docx)
+                {
+                    coords: [57.156680, 65.528884],
+                    name: "Тюмень — родина Крапивина",
+                    author: "Владислав Крапивин",
+                    type: "birthplace",
+                    category: "Место рождения",
+                    description: "Родился 14 октября 1938 года в семье Петра Фёдоровича и Ольги Петровны Крапивиных. Был третьим ребёнком в семье.",
+                    image: "images/tyumen.jpg"
+                },
+                {
+                    coords: [56.8400, 60.6400],
+                    name: "УрФУ — место учёбы Крапивина",
+                    author: "Владислав Крапивин",
+                    type: "education",
+                    category: "Место учёбы",
+                    description: "Уральский государственный университет (ныне УрФУ), факультет журналистики. Поступил в 1956 году. В годы студенчества занимался в литературном кружке, работал в газете «Вечерний Свердловск».",
+                    image: "images/urfu.jpg"
+                },
+                {
+                    coords: [56.8350, 60.6100],
+                    name: "Штаб «Каравеллы» в Екатеринбурге",
+                    author: "Владислав Крапивин",
+                    type: "organization",
+                    category: "Место деятельности",
+                    description: "В 1961 году Крапивин создал детский отряд «Каравелла». Здесь долгое время размещалась «Каравелла». 14 октября 2025 года на этом здании открыли мемориальную доску.",
+                    image: "images/karavella.jpg"
+                },
+                {
+                    coords: [56.813889, 60.527778],
+                    name: "Широкореченское кладбище — могила Крапивина",
+                    author: "Владислав Крапивин",
+                    type: "grave",
+                    category: "Место захоронения",
+                    description: "Скончался 1 сентября 2020 года. Похоронен на Широкореченском кладбище. 2 сентября 2022 года здесь открыли памятник Владиславу Крапивину.",
+                    image: "images/krapivin-grave.jpg"
+                },
+                // Локации книг (герои Крапивина) из файла Локации книг.docx
+                {
+                    coords: [44.6167, 33.5333],
+                    name: "Севастополь, перекресток улиц Адмирала Владимирского, Бакинской и Крепостного переулка",
+                    author: "Владислав Крапивин",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Славка Семибратов",
+                    work: "«Трое с площади Карронад» (1979)",
+                    description: "Главный герой приезжает в Севастополь из Усть-Каменска. Прототипами его друзей стали реальные севастопольские мальчишки — ученики школы №3. Историк Вадим Хапаев рассказывал: «Я у него спросил: Владислав Петрович, объясните, в чем я прототип? Говорит – идём, покажу. Вот мой рабочий стол, над ним висит ваша фотография. Я смотрел на эту фотографию и придумывал ваши приключения».",
+                    image: "images/slavka.jpg"
+                },
+                {
+                    coords: [57.1555, 65.5285],
+                    name: "Тюмень, тополь на ул. Герцена, 37",
+                    author: "Владислав Крапивин",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Алешка",
+                    work: "«Летчик для особых поручений»",
+                    description: "В книге есть эпизод, где мальчик Алешка снимает с тополиной развилки напуганного собаками кота. Этот тополь писатель называл «последней нитью, связывающей с родным городом».",
+                    image: "images/aleshka.jpg"
+                },
+                {
+                    coords: [56.8350, 60.6100],
+                    name: "Штаб «Каравеллы»",
+                    author: "Владислав Крапивин",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Герои отряда «Эспада»",
+                    work: "«Мальчик со шпагой» (1972-1974)",
+                    description: "Прототипом отряда «Эспада» стала крапивинская «Каравелла». Роман стал событием в литературной жизни, вышли телеэкранизация и радиопостановка.",
+                    image: "images/karavella.jpg"
+                },
+                // Музеи и памятники Крапивина (из файла Музеи и памятники.docx)
+                {
+                    coords: [57.160278, 65.527778],
+                    name: "Музей Крапивина в Тюмени",
+                    author: "Владислав Крапивин",
+                    type: "museum",
+                    category: "Музей",
+                    description: "Литературно-краеведческий центр с экспозицией «Славка с улицы Герцена», открытой при жизни писателя. Крапивин лично пожертвовал музею большинство экспонатов из личной коллекции: фанерные щиты из фильма «Бегство рогатых викингов», глобус из романа «Наследники», корабельную рынду.",
+                    image: "images/krapivin-museum.jpg"
+                },
+                {
+                    coords: [56.8375, 60.6002],
+                    name: "Музей кукол и детской книги",
+                    author: "Владислав Крапивин",
+                    type: "museum",
+                    category: "Музей (выставка)",
+                    description: "В музее регулярно проходят выставки, посвящённые Крапивину. В 2024 году открылась выставка «Острова и капитаны» к 85-летию писателя. Представлены витражные работы по мотивам произведений Крапивина, текстильные куклы, посвящённые герою повести «Полосатый жираф Алик» и образу капитана.",
+                    image: "images/krapivin-dolls.jpg"
+                },
+
+                // ========== ЮРИЙ НИКОЛАЕВИЧ КИЩЕНКО ==========
+                // Места жизни (из файла Места жизни.docx)
+                {
+                    coords: [55.056326, 61.602932],
+                    name: "Посёлок Бажово — родина Кищенко",
+                    author: "Юрий Кищенко",
+                    type: "birthplace",
+                    category: "Место рождения",
+                    description: "Родился в 1929 году в семье рабочих. Жил в бараке шахты № 50 (будущий пос. Бажово). Здесь пошёл в третий класс школы № 26, окончил семилетку. Был хорошим спортсменом. В 15 лет пошёл на шахту учеником слесаря. Даже получив возможность остаться в Москве после Литературного института, вернулся на малую родину.",
+                    image: "images/kishenko-bazhovo.jpg"
+                },
+                {
+                    coords: [55.048539, 61.602429],
+                    name: "Шахта «Подозерная» (шахта № 50)",
+                    author: "Юрий Кищенко",
+                    type: "work",
+                    category: "Место работы",
+                    description: "Профессия шахтера передалась ему от деда Кузьмы и отца. Будучи шахтером в третьем поколении, работу начал простым рабочим на «Подозерной» (работы на шахте № 50 велись под осушенным озером Камышное).",
+                    image: "images/mine-50.jpg"
+                },
+                {
+                    coords: [55.082081, 61.539169],
+                    name: "Шахта «Комсомольская»",
+                    author: "Юрий Кищенко",
+                    type: "work",
+                    category: "Место работы",
+                    description: "В 1996 году ушёл на пенсию с шахты «Комсомольская», имея подземный стаж 33 года 10 месяцев 7 дней и звание «Ветеран труда». «Шахта красной линией прошла через всю мою жизнь... Это очень тяжелый груз, и особенно по ночам он давит на нервы... В такую пору начинаю писать стихи. Они-то и спасают от скуки и гибели». Коллектив шахты выдвигал его на соискание звания «Человек года-2005».",
+                    image: "images/shahta.jpg"
+                },
+                // Локации книг (герои Кищенко - собирательные образы)
+                {
+                    coords: [55.056326, 61.602932],
+                    name: "Посёлок Бажово",
+                    author: "Юрий Кищенко",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Собирательный образ фронтовиков",
+                    description: "Как мастер короткого рассказа и бытописательной прозы, он описывал «тихие драмы будней» уральской глубинки. Его герои — вернувшиеся с фронта солдаты, вдовы, дети войны — это собирательные образы жителей послевоенных уральских посёлков и деревень.",
+                    image: "images/kishenko-bazhovo.jpg"
+                },
+
+                // ========== ВИКТОР МАРКОВИЧ РУЖИН ==========
+                // Места жизни (из файла Места жизни.docx)
+                {
+                    coords: [55.229039, 61.716883],
+                    name: "Посёлок Вахрушево",
+                    author: "Виктор Ружин",
+                    type: "birthplace",
+                    category: "Место рождения",
+                    description: "Родился в шахтёрской семье. Детство прошло в посёлке Вахрушево, который расположен рядом с Транссибирскими магистралями и озёрами. Это место стало его творческой лабораторией, где создавались рассказы о простых людях.",
+                    image: "images/vakhrushevo.jpg"
+                },
+                {
+                    coords: [55.110074, 61.622515],
+                    name: "Копейский политехнический колледж",
+                    author: "Виктор Ружин",
+                    type: "education",
+                    category: "Место учёбы",
+                    description: "Окончил горный техникум (ныне Копейский политехнический колледж имени С.В. Хохрякова). С 18 лет работал в шахте. После армии снова трудился на шахте до её закрытия. Этот опыт лёг в основу многих рассказов, включая знаменитую «Аварию» о шахтёрской крысе Люське.",
+                    image: "images/college.jpg"
+                },
+                {
+                    coords: [55.161116, 61.406892],
+                    name: "Литературный клуб «Светунец»",
+                    author: "Виктор Ружин",
+                    type: "organization",
+                    category: "Литературный клуб",
+                    description: "Состоит в челябинском областном литературном клубе «Светунец».",
+                    image: "images/svetunec.jpg"
+                },
+                // Локации книг (герои Ружина) из файла Локации книг.docx
+                {
+                    coords: [55.082081, 61.539169],
+                    name: "Шахта «Комсомольская»",
+                    author: "Виктор Ружин",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Герои рассказа «Авария»",
+                    work: "«Авария»",
+                    description: "Действие происходит в шахте. Рассказ основан на реальном шахтёрском опыте автора. В нём описана крыса Люська, которая спасла шахтёра, заставив его убежать от обрушения. Виктор Ружин создавал образ «маленького человека» шахтёрского города — простых рабочих, «народных философов».",
+                    image: "images/shahta.jpg"
+                },
+
+                // ========== АЛЕКСАНДР ПАВЛОВИЧ КИБАЛЬНИК ==========
+                // Места жизни (из файла Места жизни.docx)
+                {
+                    coords: [55.117654, 61.622488],
+                    name: "Копейск, школа №6",
+                    author: "Александр Кибальник",
+                    type: "birthplace",
+                    category: "Место рождения",
+                    description: "Родился в семье шахтёра. Мать была учителем начальных классов. Детские годы прошли в Копейске. Учился в копейской школе №6.",
+                    image: "images/kibalnik-school.jpg"
+                },
+                {
+                    coords: [55.180933, 61.619631],
+                    name: "ДК имени Ильича в Потанино",
+                    author: "Александр Кибальник",
+                    type: "work",
+                    category: "Место работы",
+                    description: "До поступления в институт работал художником-оформителем в ДК посёлка Потанино, а также в ДК посёлка Горняк.",
+                    image: "images/dk-ilyicha.jpg"
+                },
+                {
+                    coords: [56.838290, 60.624095],
+                    name: "Свердловская киностудия",
+                    author: "Александр Кибальник",
+                    type: "work",
+                    category: "Место работы",
+                    description: "Работал на Свердловской киностудии, снял несколько документальных лент. Профессионально занимался карикатурой. Его рисунки публиковались в «Аргументах и фактах», «Челябинском рабочем», «Южноуральской панораме», «Копейском рабочем». Вышел сборник карикатур «И смех, и грех».",
+                    image: "images/sverdlovsk-studio.jpg"
+                },
+                // Локации книг (герои Кибальника - собирательные образы)
+                {
+                    coords: [55.1167, 61.6167],
+                    name: "Копейск",
+                    author: "Александр Кибальник",
+                    type: "literary",
+                    category: "Локация книги",
+                    hero: "Собирательный образ шахтёра",
+                    description: "Будучи «человеком-оркестром» (художником, писателем, сценаристом, карикатуристом), он создавал образ шахтёра в красках и словах. Считал себя единственным художником, рисующим шахтёров. Автор книги «Я шахтёр, мама» о шахтёрском детстве.",
+                    image: "images/kibalnik-art.jpg"
+                },
+
+                // ========== ЛИТЕРАТУРНОЕ ОБЪЕДИНЕНИЕ «УГОЛЁК» ==========
+                // Из файла Места жизни.docx
+                {
+                    coords: [55.113720, 61.608924],
+                    name: "Литературное объединение «Уголёк»",
+                    author: "Писатели-земляки",
+                    type: "organization",
+                    category: "Литературное объединение",
+                    description: "Одно из старейших объединений в Челябинской области. Многие копейские писатели занимались в ЛитО, повышая свое творческое мастерство. Члены «Уголька» активно участвуют в литературных мероприятиях города и области: квартирниках, конкурсах, семинарах и фестивалях, внося свой вклад в развитие русского слова и русской литературы.",
+                    image: "images/ugolek.jpg"
+                },
+                // Центральная библиотека Копейска (место памяти всех земляков) из файла Музеи и памятники.docx
+                {
+                    coords: [55.113720, 61.608924],
+                    name: "Центральная городская библиотека Копейска",
+                    author: "Писатели-земляки",
+                    type: "memory",
+                    category: "Место памяти",
+                    description: "Главное место памяти писателей-земляков. Все три писателя были участниками литературного объединения «Уголёк», созданного в 1960-е годы. Здесь проходили выставки Александра Кибальника (2013, 2015, 2023). Здесь хранятся книги Ружина и Кищенко. Юрий Кищенко был руководителем «Уголька», наставником для молодых литераторов.",
+                    image: "images/kopeysk-library.jpg"
+                }
+            ];
+
+            // Добавляем метки на карту
+            places.forEach(p => {
+                // Создаём содержимое для всплывающего окна
+                let heroInfo = p.hero ? `<br><span style="color:#8b4513; font-size:13px;"><strong>Герой:</strong> ${p.hero}</span>` : '';
+                let workInfo = p.work ? `<br><span style="color:#2c5530; font-size:12px;"><em>${p.work}</em></span>` : '';
+                let categoryInfo = `<br><span style="color:#666; font-size:11px;">${p.category || ''}</span>`;
+                
+                let popupContent = `
+                    <div style="max-width:250px; background:white; color:black; padding:10px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                        ${p.image ? `<img src="${p.image}" style="width:100%; height:150px; object-fit:cover; border-radius:6px; margin-bottom:8px; border:2px solid #2c5530;" onerror="this.style.display='none';">` : ''}
+                        <b style="color:#2c5530; font-size:15px; display:block; margin-bottom:3px;">${p.name}</b>
+                        <span style="color:#8b4513; font-weight:bold; font-size:13px;">${p.author}</span>
+                        ${heroInfo}
+                        ${workInfo}
+                        <p style="color:black; font-size:12px; line-height:1.4; margin:5px 0 0;">${p.description || ''}</p>
+                        ${categoryInfo}
+                    </div>
+                `;
+                
+                // Определяем цвет для маркера по автору
+                let markerColor = "#8b4513";
+                
+                if (p.author === "Павел Бажов") {
+                    markerColor = "#8b0000";
+                } else if (p.author === "Дмитрий Мамин-Сибиряк") {
+                    markerColor = "#2e5a1c";
+                } else if (p.author === "Владислав Крапивин") {
+                    markerColor = "#1e3a5f";
+                } else if (p.author === "Юрий Кищенко") {
+                    markerColor = "#800080";
+                } else if (p.author === "Виктор Ружин") {
+                    markerColor = "#ff8c00";
+                } else if (p.author === "Александр Кибальник") {
+                    markerColor = "#008080";
+                } else if (p.author === "Писатели-земляки") {
+                    markerColor = "#d4a76a";
+                }
+                
+                // Создаём кастомную иконку для 2ГИС
+                var markerIcon = DG.icon({
+                    iconUrl: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2216%22%20fill%3D%22' + encodeURIComponent(markerColor) + '%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E',
+                    iconSize: [36, 36],
+                    iconAnchor: [18, 36],
+                    popupAnchor: [0, -36]
+                });
+                
+                // Добавляем маркер на карту
+                DG.marker(p.coords, {icon: markerIcon})
+                    .addTo(map)
+                    .bindPopup(popupContent);
+            });
+        });
+    </script>
+</body>
+</html>

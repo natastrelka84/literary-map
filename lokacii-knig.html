@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Локации книг уральских писателей</title>
+    <style>
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            background: #f5f1e8; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #2c5530; 
+            font-size: 32px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #d4a76a;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .writer { 
+            margin-bottom: 50px; 
+            padding: 25px; 
+            background: #f9f7f2; 
+            border-radius: 12px; 
+            border-left: 5px solid #2c5530;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .writer h2 { 
+            margin: 0 0 20px; 
+            color: #8b4513; 
+            font-size: 26px;
+            font-weight: 600;
+            border-bottom: 1px solid #d4a76a;
+            padding-bottom: 10px;
+        }
+        .writer h3 {
+            margin: 20px 0 10px;
+            color: #2c5530;
+            font-size: 20px;
+        }
+        .writer-content {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        .writer-image {
+            flex-shrink: 0;
+            width: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 3px solid white;
+        }
+        .writer-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .writer-text {
+            flex: 1;
+        }
+        .writer-text p {
+            margin: 0 0 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .writer-text strong {
+            color: #2c5530;
+            font-weight: 600;
+        }
+        .heroes-table {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px;
+            border: 1px solid #e0d6c5;
+        }
+        .heroes-table th {
+            background-color: #2c5530;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .heroes-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0d6c5;
+            vertical-align: top;
+        }
+        .heroes-table tr:nth-child(even) {
+            background-color: #f5f0e8;
+        }
+        .heroes-table tr:hover {
+            background-color: #e8dfd0;
+        }
+        .hero-name {
+            font-weight: 600;
+            color: #8b4513;
+        }
+        .hero-work {
+            font-style: italic;
+            color: #2c5530;
+        }
+        .hero-coords {
+            font-family: monospace;
+            color: #666;
+            font-size: 12px;
+        }
+        .quote {
+            font-style: italic;
+            color: #666;
+            border-left: 3px solid #d4a76a;
+            padding-left: 15px;
+            margin: 15px 0;
+            background-color: #f9f5ee;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .back-link { 
+            display: inline-block; 
+            margin-top: 30px; 
+            color: #2c5530; 
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: #f0e9da;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .back-link:hover {
+            background: #d4a76a;
+            color: white;
+        }
+        .photo-cell {
+            width: 100px;
+            text-align: center;
+        }
+        .hero-photo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #d4a76a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .place-photo {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #d4a76a;
+        }
+        @media (max-width: 900px) {
+            .container {
+                padding: 20px;
+            }
+            .heroes-table {
+                font-size: 12px;
+            }
+            .hero-coords {
+                white-space: normal;
+            }
+            .photo-cell {
+                width: 60px;
+            }
+            .hero-photo {
+                width: 50px;
+                height: 50px;
+            }
+            .place-photo {
+                width: 80px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 Локации книг уральских писателей</h1>
+        <div class="subtitle">Герои произведений и места, где они жили</div>
+        
+        <!-- Павел Петрович Бажов -->
+        <div class="writer">
+            <h2>Павел Петрович Бажов (1879-1950)</h2>
+            
+            <table class="heroes-table">
+                <tr>
+                    <th>Герой</th>
+                    <th>Произведение</th>
+                    <th>Координаты</th>
+                    <th>Описание</th>
+                    <th>Фото</th>
+                </tr>
+                <tr>
+                    <td class="hero-name">Дедушка Слышко<br><small>(Василий Хмелинин)</small></td>
+                    <td class="hero-work">Прообраз сказителя во многих сказах</td>
+                    <td class="hero-coords">[56.439448, 60.189127 Гора Думная, Повлевской]</td>
+                    <td>Прототипом дедушки Слышко стал реальный человек — Василий Васильевич Хмелинин, родственник Бажова. Он работал сторожем на караулке на Думной горе в Полевском. Маленький Паша Бажов бегал к нему в детстве слушать сказки.</td>
+                    <td class="photo-cell"><img src="images/dedushka-slyshko.jpg" alt="Дедушка Слышко" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Хозяйка Медной горы<br><small>(Малахитница)</small></td>
+                    <td class="hero-work">«Медной горы Хозяйка», «Малахитовая шкатулка», «Каменный цветок»</td>
+                    <td class="hero-coords">[56.489787, 60.134568 Гумешевский медный рудник (Гумешки)]</td>
+                    <td>Реальный рудник, где добывали малахит, стал прообразом Медной горы. Местные рабочие верили, что в недрах живет "Малахитница" — хранительница подземных богатств. По легендам, она могла оборачиваться ящерицей с короной на голове.</td>
+                    <td class="photo-cell"><img src="images/hozyayka.jpg" alt="Хозяйка Медной горы" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Данила-мастер</td>
+                    <td class="hero-work">«Каменный цветок», «Горный мастер», «Хрупкая веточка»</td>
+                    <td class="hero-coords">[57.402839, 60.874632 Прототип — Данила Зверев (горщик из Свердловска) деревня Колташи Екатеринбургского уезда Пермской губернии (ныне в Режевском районе Свердловской области)]</td>
+                    <td>Прототипом Данилы-мастера был реальный свердловский горщик Данила Зверев. Сохранились уникальные фотографии, где Зверев запечатлён вместе с Павлом Бажовым. Родственники рассказывали, что 8-летний мальчик нашёл свой первый драгоценный камень (алмаз) и всю жизнь посвятил камням.</td>
+                    <td class="photo-cell"><img src="images/danila-master.jpg" alt="Данила-мастер" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Иван Крылатко<br><small>(Иван Бушуев)</small></td>
+                    <td class="hero-work">«Иванко Крылатко»</td>
+                    <td class="hero-coords">[55.173672, 59.673063 Златоустовская оружейная фабрика
+г. Златоуст, площадь 3-го Интернационала, 3к16
+]</td>
+                    <td>Прототип героя — художник-гравёр Иван Бушуев, который работал на оружейной фабрике в Златоусте. Именно он придумал знаменитого крылатого коня (Пегаса), который стал символом златоустовской гравюры на стали. В Златоусте ему установлен памятник.</td>
+                    <td class="photo-cell"><img src="images/ivan-krylatsko.jpg" alt="Иван Крылатко" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Василий Торокин<br><small>(дядя Вася)</small></td>
+                    <td class="hero-work">«Чугунная бабушка»</td>
+                    <td class="hero-coords">[55.890480, 60.742939 Каслинский завод, г. Касли, Советская улица, 68/1]</td>
+                    <td>Прототип — рабочий Каслинского завода Василий Торокин, мастер художественного литья. Именно он создал знаменитую спичечницу «Старуха с прялкой» (чугунную бабушку). Самоучка Торокин придал каслинскому литью реализма и первым стал прославлять в искусстве простых людей из народа.</td>
+                    <td class="photo-cell"><img src="images/torokin.jpg" alt="Василий Торокин" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Степан (рудокоп)</td>
+                    <td class="hero-work">«Медной горы Хозяйка»</td>
+                    <td class="hero-coords">[56.489787, 60.134568 Гумешевский медный рудник (Гумешки)]</td>
+                    <td>Герой, повстречавший Хозяйку Медной горы. Его образ собирательный, но основан на реальных рабочих Гумешевского рудника, которые верили в подземную хозяйку и рассказывали о встречах с ней.</td>
+                    <td class="photo-cell"><img src="images/stepan.jpg" alt="Степан" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Девка Азовка</td>
+                    <td class="hero-work">«Дорогое имячко»</td>
+                    <td class="hero-coords">[56.474952, 60.084941 Гора Азов (близ Полевского)]</td>
+                    <td>Легендарная девка-Азовка, охраняющая богатства Азов-горы. По преданиям, в 17 веке здесь располагался казацкий сторожевой пункт, а разбойники прятали в пещерах награбленное. Эти легенды Бажов слышал в детстве.</td>
+                    <td class="photo-cell"><img src="images/azovka.jpg" alt="Девка Азовка" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Огневушка-Поскакушка</td>
+                    <td class="hero-work">«Огневушка-поскакушка»</td>
+                    <td class="hero-coords">[56.228205, 60.238598 Поскакуха — реальный прииск в Полевском округе]</td>
+                    <td>В словаре Бажова указано, что «Поскакуха» — один из действующих ранее приисков. Место вполне конкретное в Полевском округе. Образ Огневушки также связан с древними верованиями: у манси есть персонаж «най-эква» (огонь-женщина).</td>
+                    <td class="photo-cell"><img src="images/ognevushka.jpg" alt="Огневушка-Поскакушка" class="hero-photo" onerror="this.src='images/placefaer.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Серебряное копытце</td>
+                    <td class="hero-work">«Серебряное копытце»</td>
+                    <td class="hero-coords">[61.5000, 60.5000 Образ из мифологии манси, место действия — уральская тайга]</td>
+                    <td>Персонаж идёт от мифологии манси. У них это священный зверь — с одной стороны олень, с другой лось. Краевед Александр Савичев рассказывал: старожилы говорили, что на Верхней Сысерти, где можно найти хрусталь, «Серебряное копытце прибегает и копыта свои чистит, и маленькие хрусталики разлетаются в разные стороны».</td>
+                    <td class="photo-cell"><img src="images/serebryanoe-kopytce.jpg" alt="Серебряное копытце" class="hero-photo" onerror="this.src='images/tayga.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Великий Полоз<br><small>(Золотой Полоз)</small></td>
+                    <td class="hero-work">«Про Великого Полоза», «Золотой Волос», «Змеиный след»</td>
+                    <td class="hero-coords">[56.152475, 60.520255 Окрестности Полевского и озеро Иткуль]</td>
+                    <td>Мифический змей, хозяин золота. В сказе «Золотой волос» действие происходит на озере Иткуль, где Полоз обернулся вокруг озера тройным кольцом. Окружность озера — примерно 57 километров! По легендам, он может показывать места золотых россыпей.</td>
+                    <td class="photo-cell"><img src="images/poloz.jpg" alt="Великий Полоз" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Бабка Синюшка</td>
+                    <td class="hero-work">«Синюшкин колодец»</td>
+                    <td class="hero-coords">[56.486444, 60.131581 Зюзельское болотце, ныне посёлок Зюзельский, Полевской муниципальный округ, Свердловская область]</td>
+                    <td>В записных книжках Бажова указано: «Места тут глухие – тайга, топи, ни дорог, ни тропинок... Так и звали эти богатые заколдованные места – Синюшкин колодец. Почему Синюшкин? Ответ ясен: синюха, синюшка – болотный газ». Сейчас на этом месте облагороженный родник, вода в котором обогащена ионами серебра.</td>
+                    <td class="photo-cell"><img src="images/sinyushka.jpg" alt="Бабка Синюшка" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Дмитрий Наркисович Мамин-Сибиряк -->
+        <div class="writer">
+            <h2>Дмитрий Наркисович Мамин-Сибиряк (1852-1912)</h2>
+            
+            <table class="heroes-table">
+                <tr>
+                    <th>Герой</th>
+                    <th>Произведение</th>
+                    <th>Координаты</th>
+                    <th>Описание</th>
+                    <th>Фото</th>
+                </tr>
+                <tr>
+                    <td class="hero-name">Н.К. Чупин</td>
+                    <td class="hero-work">Цикл очерков «Излюбленные люди»</td>
+                    <td class="hero-coords">[56.8370, 60.5970 Екатеренбург]</td>
+                    <td>Прототип — реальный уральский краевед, учёный, собиратель истории края. Мамин показывает его как бескорыстного труженика, чей дом напоминает музей.</td>
+                    <td class="photo-cell"><img src="images/chupin.jpg" alt="Н.К. Чупин" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Герои романа «Три конца»</td>
+                    <td class="hero-work">«Три конца» (1890)</td>
+                    <td class="hero-coords">[57.9058, 59.9514 Висимо-Шайтанский завод (пос. Висим)]</td>
+                    <td>Роман посвящён родному посёлку писателя Висимо-Шайтанскому заводу (пос. Висим) и его окрестностям. В произведении описан быт рабочих трёх «концов» (частей) заводского посёлка.</td>
+                    <td class="photo-cell"><img src="images/visim1.jpg" alt="Посёлок Висим" class="place-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Алёнушка</td>
+                    <td class="hero-work">«Алёнушкины сказки» (1894-1896)</td>
+                    <td class="hero-coords">[59.9300, 30.3600 Санкт-Петербург, квартира Мамина-Сибиряка]</td>
+                    <td>Главная слушательница и вдохновительница цикла сказок. Прототип — дочь писателя Елена (ласково Алёнушка), родившаяся в 1892 году. Мать девочки умерла при родах, и потрясённый писатель посвятил дочери эти нежные сказки. Он говорил: «Это моя любимая книжка – её писала сама любовь, и поэтому она переживёт всё остальное».</td>
+                    <td class="photo-cell"><img src="images/alyonushka.jpg" alt="Алёнушка" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Герои очерка «Бойцы»</td>
+                    <td class="hero-work">«Бойцы. Очерки весеннего сплава по реке Чусовой»</td>
+                    <td class="hero-coords">[57.7833, 59.0000 Река Чусовая]</td>
+                    <td>Очерк о бурлаках и сплавщиках, работавших на Чусовой. Мамин называл Чусовую «коренной магистралью горнозаводского Урала».</td>
+                    <td class="photo-cell"><img src="images/boitsy.jpg" alt="Река Чусовая" class="place-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Привалов<br><small>(Сергей Александрович)</small></td>
+                    <td class="hero-work">«Приваловские миллионы» (1883)</td>
+                    <td class="hero-coords">[56.8370, 60.5970 Екатеринбург, дом Алексеевой на Колобовской ул. (ныне ул. Толмачева]</td>
+                    <td>Главный герой романа, наследник заводов, приезжает в уездный город Узел (собирательный образ Екатеринбурга). Над романом Мамин работал 10 лет! На последнем листе рукописи есть пометка: «Кончена эта рукопись в г. Екатеринбурге, в Колобовской ул., в д. Алексеевой, 1883 г., 2 сентября в 1 час 35 мин. пополудни».</td>
+                    <td class="photo-cell"><img src="images/privalov.jpg" alt="Привалов" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Владислав Петрович Крапивин -->
+        <div class="writer">
+            <h2>Владислав Петрович Крапивин (1938-2020)</h2>
+            
+            <table class="heroes-table">
+                <tr>
+                    <th>Герой</th>
+                    <th>Произведение</th>
+                    <th>Координаты</th>
+                    <th>Описание</th>
+                    <th>Фото</th>
+                </tr>
+                <tr>
+                    <td class="hero-name">Славка Семибратов</td>
+                    <td class="hero-work">«Трое с площади Карронад» (1979)</td>
+                    <td class="hero-coords">[44.6167, 33.5333 Севастополь, перекресток улиц Адмирала Владимирского, Бакинской и Крепостного переулка]</td>
+                    <td>Главный герой приезжает в Севастополь из Усть-Каменска. Прототипами его друзей стали реальные севастопольские мальчишки — ученики школы №3. Историк Вадим Хапаев (один из прототипов) рассказывал: «Я у него спросил: Владислав Петрович, объясните, в чем я прототип? Говорит – идём, покажу. Вот мой рабочий стол, над ним висит ваша фотография. Я смотрел на эту фотографию и придумывал ваши приключения».</td>
+                    <td class="photo-cell"><img src="images/slavka.jpg" alt="Славка Семибратов" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Алешка</td>
+                    <td class="hero-work">«Летчик для особых поручений»</td>
+                    <td class="hero-coords">[57.1555, 65.5285 Тюмень, ул. Герцена, 37 ]</td>
+                    <td>В книге есть эпизод, где мальчик Алешка снимает с тополиной развилки напуганного собаками кота. Этот тополь писатель называл «последней нитью, связывающей с родным городом».</td>
+                    <td class="photo-cell"><img src="images/aleshka.jpg" alt="Алешка" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+                <tr>
+                    <td class="hero-name">Герои отряда «Эспада»</td>
+                    <td class="hero-work">«Мальчик со шпагой» (1972-1974)</td>
+                    <td class="hero-coords">[56.8350, 60.6100 Екатеринбург, ул. Мира, 44 (штаб «Каравеллы»]</td>
+                    <td>Прототипом отряда «Эспада» стала крапивинская «Каравелла». Роман стал событием в литературной жизни, вышли телеэкранизация и радиопостановка. Не одно поколение зачитывалось книгой о приключениях мальчишек из отряда фехтовальщиков.</td>
+                    <td class="photo-cell"><img src="images/karavella.jpg" alt="Отряд Каравелла" class="place-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Виктор Маркович Ружин -->
+        <div class="writer">
+            <h2>Виктор Маркович Ружин (род. 1940)</h2>
+            
+            <table class="heroes-table">
+                <tr>
+                    <th>Герой</th>
+                    <th>Произведение</th>
+                    <th>Координаты</th>
+                    <th>Описание</th>
+                    <th>Фото</th>
+                </tr>
+                <tr>
+                    <td class="hero-name">Герои рассказа «Авария»</td>
+                    <td class="hero-work">«Авария»</td>
+                    <td class="hero-coords">[55.082081, 61.539169 район шахты «Комсомольская» (пос. Старокамышинск)]</td>
+                    <td>Действие происходит в шахте. Рассказ основан на реальном шахтёрском опыте автора. В нём описана крыса Люська, которая спасла шахтёра, заставив его убежать от обрушения.</td>
+                    <td class="photo-cell"><img src="images/ruzhin-mine.jpg" alt="Шахта Комсомольская" class="place-photo" onerror="this.src='images/shahta.jpg'"></td>
+                </tr>
+            </table>
+            <p><strong>Важно:</strong> Виктор Ружин создавал образ <strong>«маленького человека» шахтёрского города</strong> — простых рабочих, «народных философов», чьи судьбы и драмы разворачиваются на фоне индустриального Копейска. Его герои живут в посёлке Вахрушево, но это скорее собирательный образ шахтёрского посёлка, а не строго документированное место.</p>
+        </div>
+        
+        <!-- Александр Павлович Кибальник -->
+        <div class="writer">
+            <h2>Александр Павлович Кибальник (1940-2021)</h2>
+            
+            <p>Будучи «человеком-оркестром» (художником, писателем, сценаристом, карикатуристом), он создавал <strong>образ шахтёра в красках и словах</strong>. Считал себя единственным художником, рисующим шахтёров, и в своих картинах и рассказах запечатлел обобщённый образ людей этой мужественной профессии, поэтому его герои не имеют определённой локации.</p>
+            
+            <table class="heroes-table">
+                <tr>
+                    <th>Герой</th>
+                    <th>Произведение</th>
+                    <th>Координаты</th>
+                    <th>Описание</th>
+                    <th>Фото</th>
+                </tr>
+                <tr>
+                    <td class="hero-name">Собирательный образ шахтёра</td>
+                    <td class="hero-work">Картины и рассказы</td>
+                    <td class="hero-coords"></td>
+                    <td>Считал себя единственным художником, рисующим шахтёров. Создавал портреты горняков, сцены шахтёрского быта, пейзажи города. В литературе — книга «Я шахтёр, мама» о шахтёрском детстве.</td>
+                    <td class="photo-cell"><img src="images/kibalnik-art.jpg" alt="Александр Кибальник" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Юрий Николаевич Кищенко -->
+        <div class="writer">
+            <h2>Юрий Николаевич Кищенко (1929-1997)</h2>
+            
+            <p>Как мастер короткого рассказа и бытописательной прозы, он описывал <strong>тихие драмы будней</strong> уральской глубинки. Его герои — вернувшиеся с фронта солдаты, вдовы, дети войны — это собирательные образы жителей послевоенных уральских посёлков и деревень.</p>
+            
+            <table class="heroes-table">
+                <tr>
+                    <th>Герой</th>
+                    <th>Произведение</th>
+                    <th>Координаты</th>
+                    <th>Описание</th>
+                    <th>Фото</th>
+                </tr>
+                <tr>
+                    <td class="hero-name">Собирательный образ фронтовиков</td>
+                    <td class="hero-work">Рассказы о послевоенном Урале</td>
+                    <td class="hero-coords"></td>
+                    <td>Писатель-фронтовик, мастер короткого рассказа. Его герои — вернувшиеся с фронта солдаты, вдовы, дети войны, которые заново отстраивают жизнь в уральских посёлках и на шахтах. Пейзажи Южного Урала в его рассказах — не фон, а действующее лицо.</td>
+                    <td class="photo-cell"><img src="images/kishenko1.jpg" alt="Юрий Кищенко" class="hero-photo" onerror="this.src='images/placeholder.jpg'"></td>
+                </tr>
+            </table>
+        </div>
+        
+        <a href="literary_map1.html" class="back-link">← Вернуться на карту</a>
+    </div>
+</body>
+</html>

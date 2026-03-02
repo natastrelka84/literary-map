@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Писатели-земляки Копейска</title>
+    <style>
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            background: #f5f1e8; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #2c5530; 
+            font-size: 32px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #d4a76a;
+            padding-bottom: 15px;
+        }
+        .writer { 
+            margin-bottom: 40px; 
+            padding: 25px; 
+            background: #f9f7f2; 
+            border-radius: 12px; 
+            border-left: 5px solid #2c5530;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            scroll-margin-top: 20px; /* чтобы при переходе по ссылке карточка не пряталась под верхний край */
+        }
+        .writer h2 { 
+            margin: 0 0 15px; 
+            color: #8b4513; 
+            font-size: 26px;
+            font-weight: 600;
+        }
+        .writer h3 {
+            margin: 20px 0 10px;
+            color: #2c5530;
+            font-size: 20px;
+        }
+        .writer-content {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        .writer-image {
+            flex-shrink: 0;
+            width: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 3px solid white;
+        }
+        .writer-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .writer-text {
+            flex: 1;
+        }
+        .writer-text p {
+            margin: 0 0 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .writer-text p:last-child {
+            margin-bottom: 0;
+        }
+        .writer-text strong {
+            color: #2c5530;
+            font-weight: 600;
+        }
+        .writer-text ul {
+            margin: 10px 0 15px;
+            padding-left: 20px;
+        }
+        .writer-text li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            color: #333;
+        }
+        .quote {
+            font-style: italic;
+            color: #666;
+            border-left: 3px solid #d4a76a;
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+        .back-link { 
+            display: inline-block; 
+            margin-top: 30px; 
+            color: #2c5530; 
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: #f0e9da;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .back-link:hover {
+            background: #d4a76a;
+            color: white;
+        }
+        
+        /* Плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        @media (max-width: 700px) {
+            .writer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .writer-image {
+                width: 180px;
+                margin-bottom: 15px;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏡 Писатели-земляки Копейска</h1>
+        
+        <!-- Литературный клуб «Уголёк» (якорь: ugolek) -->
+        <div id="ugolek" class="writer">
+            <h2>Литературный клуб «Уголёк» (г. Копейск) — творческая лаборатория шахтёрского края</h2>
+            <div class="writer-content">
+                <div class="writer-image">
+                    <img src="images/ugolek.jpg" alt="Литературный клуб Уголёк">
+                </div>
+                <div class="writer-text">
+                    <p><strong>Место в литературной жизни Урала:</strong> «Уголёк» — уникальное явление, живое свидетельство того, как литературная традиция рождается и поддерживается <strong>на самой земле, в рабочей среде</strong>. Это не просто кружок по интересам, а настоящая <strong>творческая лаборатория и литературный штаб</strong> Копейска, который на протяжении десятилетий взращивал местные таланты и формировал культурный климат города.</p>
+                    
+                    <p>Клуб был создан в <strong>1960-е годы</strong> по инициативе местной интеллигенции и шахтёров, увлечённых словом. Он стал точкой притяжения для пишущих людей города: рабочих, инженеров, учителей, журналистов. На его заседаниях выросло целое поколение копейских литераторов, самые яркие звёзды которых — <strong>поэт Виктор Ружин</strong> и <strong>прозаик Юрий Кищенко</strong>. Именно здесь их первые стихи и рассказы находили первых слушателей.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Юрий Николаевич Кищенко (якорь: kishenko) -->
+        <div id="kishenko" class="writer">
+            <h2>Юрий Николаевич Кищенко (1938–2017) — уральский бытописатель и фронтовик</h2>
+            <div class="writer-content">
+                <div class="writer-image">
+                    <img src="images/kishenko.jpg" alt="Юрий Кищенко">
+                </div>
+                <div class="writer-text">
+                    <p>Писатель-фронтовик, мастер <strong>короткого рассказа и бытописательной прозы</strong>. А также руководитель Копейского городского литературного объединения «Уголёк». Его творчество — это пронзительная летопись повседневной жизни простых уральцев второй половины XX века, увиденная глазами мудрого и внимательного наблюдателя. Если Ружин — поэт шахтёрского труда, то Кищенко — хроникёр уральской <strong>глубинки, деревенского и городского быта</strong>.</p>
+                    
+                    <h3>Основные темы творчества, связанные с местом:</h3>
+                    <ul>
+                        <li><strong>Послевоенный Урал:</strong> Его герои — вернувшиеся с фронта солдаты, вдовы, дети войны, которые заново отстраивают жизнь в уральских посёлках и на шахтах.</li>
+                        <li><strong>Тихая драма будней:</strong> Кищенко виртуозно описывает <strong>негромкие драмы</strong> обычных людей: любовь, предательство, мучительный нравственный выбор, связь поколений. Его Урал — не эпический, а <strong>камерный, человеческий</strong>.</li>
+                        <li><strong>Природа и человек:</strong> Пейзажи Южного Урала (степи, берёзовые колки, озёра) в его рассказах — не фон, а <strong>действующее лицо</strong>, которое отражает состояние души героев.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Виктор Маркович Ружин (якорь: ruzhin) -->
+        <div id="ruzhin" class="writer">
+            <h2>Виктор Маркович Ружин (род. 1940) — голос шахтёрского Копейска</h2>
+            <div class="writer-content">
+                <div class="writer-image">
+                    <img src="images/ruzhin.jpg" alt="Виктор Ружин">
+                </div>
+                <div class="writer-text">
+                    <p>Виктор Маркович Ружин — российский писатель и поэт, член Союза писателей России и Академии российской литературы. Его биография — это слепок с жизни целого поколения уральских рабочих. Является участником копейского литературного объединения <strong>«Уголёк»</strong>, что напрямую связывает его с литературной историей города.</p>
+                    
+                    <h3>Основные темы творчества, связанные с местом:</h3>
+                    <ul>
+                        <li><strong>Шахтёрский труд и быт:</strong> Правдивые рассказы о жизни рабочих, их ежедневных подвигах и опасностях (рассказ «Авария», где героя спасает шахтёрская крыса).</li>
+                        <li><strong>«Маленький человек» Копейска:</strong> Судьбы простых людей, их драмы, чудачества и внутренняя сила (критики сравнивают с традициями Достоевского).</li>
+                        <li><strong>Индустриальный Копейск как герой:</strong> Город с его шахтами, посёлками и особым колоритом становится полноправным участником произведений.</li>
+                        <li><strong>Память о войне в тылу:</strong> Рассказы о женщинах и детях, заменивших мужчин в шахтах («Авария»).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Александр Павлович Кибальник (якорь: kibalnik) -->
+        <div id="kibalnik" class="writer">
+            <h2>Александр Павлович Кибальник (1940-2021) — человек-оркестр из Копейска</h2>
+            <div class="writer-content">
+                <div class="writer-image">
+                    <img src="images/kibalnik.jpg" alt="Александр Кибальник">
+                </div>
+                <div class="writer-text">
+                    <p>Родился, жил и творил в Копейске, прославляя родной город как художник, писатель, сценарист, карикатурист, кинорежиссёр. Член Союза писателей России и Союза художников России. Участник литературного объединения <strong>«Уголёк»</strong>. Известный челябинский журналист Лев Лузин назвал его <strong>«человеком-оркестром»</strong>, а сам Кибальник именовал себя <strong>«многостаночником»</strong>.</p>
+                    
+                    <h3>Основные темы творчества, связанные с местом:</h3>
+                    <ul>
+                        <li><strong>Шахтёрский Копейск и его люди:</strong> Считал себя единственным художником, рисующим шахтёров. Создавал портреты горняков, сцены шахтёрского быта, пейзажи города. В литературе — книга <strong>«Я шахтёр, мама»</strong> о шахтёрском детстве.</li>
+                        <li><strong>Память об отце и войне:</strong> Отец погиб в Сталинграде. Главная картина — <strong>«Мой отец — лейтенант, он погиб в Сталинграде»</strong>. Тема памяти пронизывает живопись, скульптуру и прозу.</li>
+                        <li><strong>Уральская природа и земляки:</strong> Писал уральские пейзажи («Осеннее кружево»), портреты земляков. Участвовал в выставках, входил в клуб художников <strong>«Феникс»</strong>.</li>
+                        <li><strong>Карикатура и сатира:</strong> Публиковался в «Аргументах и фактах», «Челябинском рабочем». Выпустил сборник <strong>«И смех, и грех»</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <a href="literary_map1.html" class="back-link">← Вернуться на карту</a>
+    </div>
+</body>
+</html>
